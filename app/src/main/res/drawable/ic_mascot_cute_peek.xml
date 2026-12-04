@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="220dp"
+    android:height="92dp"
+    android:viewportWidth="220"
+    android:viewportHeight="92">
+
+    <!-- Peeking Fluffy Pastel Cloud Head -->
+    <path android:pathData="M48,92 C45,74 52,58 65,53 C72,30 90,18 110,18 C130,18 148,30 155,53 C168,58 175,74 172,92 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="60"
+                android:startY="18"
+                android:endX="160"
+                android:endY="92"
+                android:type="linear">
+                <item android:offset="0" android:color="#5BC8FF" />
+                <item android:offset="0.55" android:color="#9EB7FF" />
+                <item android:offset="1" android:color="#FF9CC8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft Highlight -->
+    <path
+        android:fillColor="#2DFFFFFF"
+        android:pathData="M110,24 C122,24 132,30 135,38 C120,37 100,37 85,38 C88,30 98,24 110,24 Z" />
+
+    <!-- Oval White Eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M90,62 m-13.5,0 a13.5,18.5 0 1,0 27,0 a13.5,18.5 0 1,0 -27,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M130,62 m-13.5,0 a13.5,18.5 0 1,0 27,0 a13.5,18.5 0 1,0 -27,0" />
+
+    <!-- Glossy Pupils -->
+    <path
+        android:fillColor="#0A1128"
+        android:pathData="M92,64 m-8,0 a8,12 0 1,0 16,0 a8,12 0 1,0 -16,0" />
+    <path
+        android:fillColor="#0A1128"
+        android:pathData="M128,64 m-8,0 a8,12 0 1,0 16,0 a8,12 0 1,0 -16,0" />
+
+    <!-- Catchlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M88.5,57 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M124.5,57 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+
+</vector>

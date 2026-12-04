@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Fluffy Cloud Body (Cyan -> Periwinkle -> Pink) -->
+    <path android:pathData="M29,12 C35,12 39,16 40,21 C45,20 49,23 50,28 C53,30 54,35 51,39 C51,45 47,51 41,53 C37,55 33,53 31,50 C28,54 22,55 18,53 C12,50 9,44 9,39 C6,35 6,30 9,27 C11,22 15,19 20,20 C21,16 24,12 29,12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="10" android:startY="14" android:endX="48" android:endY="54" android:type="linear">
+                <item android:offset="0" android:color="#5BC8FF" />
+                <item android:offset="0.5" android:color="#9EB7FF" />
+                <item android:offset="1" android:color="#FF9CC8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Oval White Eyes (Looking slightly up-right toward flame) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M22,31 m-5,0 a5,7 0 1,0 10,0 a5,7 0 1,0 -10,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M36,31 m-5,0 a5,7 0 1,0 10,0 a5,7 0 1,0 -10,0" />
+    <path android:fillColor="#0A1128" android:pathData="M23.5,31 m-3,0 a3,4.5 0 1,0 6,0 a3,4.5 0 1,0 -6,0" />
+    <path android:fillColor="#0A1128" android:pathData="M37.5,31 m-3,0 a3,4.5 0 1,0 6,0 a3,4.5 0 1,0 -6,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M22,28.5 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M36,28.5 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+
+    <!-- Cute Warm Flame Badge (for Urgent Upcoming Bills) -->
+    <path android:fillColor="#F59E0B" android:pathData="M53,8 C53,8 59,13 59,18.5 C59,22.2 56.3,25 53,25 C49.7,25 47,22.2 47,18.5 C47,15.8 48.6,13.5 49.8,12.2 C49.8,14 51,15 51.8,15 C51.8,15 51,11.5 53,8 Z" />
+    <path android:fillColor="#FDE68A" android:pathData="M53,16 C54.8,17.8 55.5,19.4 55.5,21 C55.5,22.5 54.4,23.8 53,23.8 C51.6,23.8 50.5,22.5 50.5,21 C50.5,19.4 51.5,17.8 53,16 Z" />
+
+</vector>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Fluffy Cloud Body (Soft Blue -> Lavender -> Coral Pink) -->
+    <path android:pathData="M29,12 C35,12 39,16 40,21 C45,20 49,23 50,28 C53,30 54,35 51,39 C51,45 47,51 41,53 C37,55 33,53 31,50 C28,54 22,55 18,53 C12,50 9,44 9,39 C6,35 6,30 9,27 C11,22 15,19 20,20 C21,16 24,12 29,12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="10" android:startY="14" android:endX="48" android:endY="54" android:type="linear">
+                <item android:offset="0" android:color="#60A5FA" />
+                <item android:offset="0.5" android:color="#A78BFA" />
+                <item android:offset="1" android:color="#F472B6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Left Eye (Normal Oval) & Right Eye (Playful Happy Wink!) -->
+    <path android:fillColor="#FFFFFF" android:pathData="M22,31 m-5,0 a5,7 0 1,0 10,0 a5,7 0 1,0 -10,0" />
+    <path android:fillColor="#0A1128" android:pathData="M22.5,31.5 m-3,0 a3,4.5 0 1,0 6,0 a3,4.5 0 1,0 -6,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M21,29 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+    <path android:fillColor="#00000000" android:pathData="M32,31 Q36,26 40,31" android:strokeColor="#0A1128" android:strokeLineCap="round" android:strokeWidth="2.6" />
+
+    <!-- Cute Sparkle Star Badge -->
+    <path android:fillColor="#60A5FA" android:pathData="M53,10 L54.6,15.4 L60,17 L54.6,18.6 L53,24 L51.4,18.6 L46,17 L51.4,15.4 Z" />
+
+</vector>
