@@ -25,7 +25,7 @@
 | **Bahasa Pemrograman** | Kotlin 1.9+ |
 | **Arsitektur Sistem** | MVVM (Model - View - ViewModel) + Android Jetpack |
 | **Penyimpanan Data** | Cloud Firestore (NoSQL Realtime) & Firebase Authentication |
-| **Tautan Repository GitHub** | `[MASUKKAN LINK GITHUB REPOSITORY ANDA DI SINI]` |
+| **Tautan Repository GitHub** | https://github.com/shafaadirarizky-ship-it/subtrack-pengingat-tagihan |
 | **Tautan Unduh Signed APK** | `[MASUKKAN LINK DOWNLOAD APK DARI GITHUB RELEASES / G-DRIVE]` |
 | **Tautan Video Demo (3-5 Menit)** | `[MASUKKAN LINK VIDEO YOUTUBE / GOOGLE DRIVE ANDA DI SINI]` |
 

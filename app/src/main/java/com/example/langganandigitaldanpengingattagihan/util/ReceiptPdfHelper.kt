@@ -2,12 +2,9 @@ package com.example.langganandigitaldanpengingattagihan.util
 
 import android.content.ContentValues
 import android.content.Context
-import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
-import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
@@ -15,6 +12,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import com.example.langganandigitaldanpengingattagihan.data.model.Subscription
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
@@ -33,14 +31,21 @@ object ReceiptPdfHelper {
         subscription: Subscription
     ): Result<PdfSaveResult> {
         return try {
-            val document = PdfDocument()
             val pageWidth = 595
             val pageHeight = 842
+
+            val document = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, 1).create()
             val page = document.startPage(pageInfo)
 
             drawReceiptPage(page.canvas, pageWidth, pageHeight, subscription)
             document.finishPage(page)
+
+            val pdfBytes = ByteArrayOutputStream().use { baos ->
+                document.writeTo(baos)
+                baos.toByteArray()
+            }
+            document.close()
 
             val safeName = subscription.serviceName
                 .replace(Regex("[^a-zA-Z0-9_-]"), "_")
@@ -62,7 +67,8 @@ object ReceiptPdfHelper {
                     ?: throw IllegalStateException("Gagal membuat file di folder Downloads.")
 
                 resolver.openOutputStream(uri)?.use { out ->
-                    document.writeTo(out)
+                    out.write(pdfBytes)
+                    out.flush()
                 } ?: throw IllegalStateException("Gagal menulis file PDF.")
 
                 contentValues.clear()
@@ -75,12 +81,12 @@ object ReceiptPdfHelper {
                 if (!downloadsDir.exists()) downloadsDir.mkdirs()
                 val file = File(downloadsDir, fileName)
                 FileOutputStream(file).use { out ->
-                    document.writeTo(out)
+                    out.write(pdfBytes)
+                    out.flush()
                 }
                 null
             }
 
-            document.close()
             Result.success(PdfSaveResult(fileName, savedUri))
         } catch (e: Exception) {
             Result.failure(e)
@@ -88,7 +94,7 @@ object ReceiptPdfHelper {
     }
 
     private fun drawReceiptPage(
-        canvas: Canvas,
+        canvas: android.graphics.Canvas,
         width: Int,
         height: Int,
         sub: Subscription
@@ -97,41 +103,43 @@ object ReceiptPdfHelper {
         val cardLeft = margin
         val cardRight = width - margin
 
-        // Background Canvas (Warm Cream)
-        canvas.drawColor(Color.parseColor("#FAF7EE"))
+        // 1. Background Canvas (Warm Cream) - gunakan drawRect solid
+        val bgPaint = Paint().apply {
+            color = Color.rgb(250, 247, 238) // #FAF7EE
+            style = Paint.Style.FILL
+        }
+        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), bgPaint)
 
-        // Main Receipt Card
+        // 2. Main Receipt Card (White + Border)
         val cardRect = RectF(cardLeft, 44f, cardRight, height - 64f)
         val cardBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             style = Paint.Style.FILL
         }
         val cardBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E2E8F0")
+            color = Color.rgb(226, 232, 240) // #E2E8F0
             style = Paint.Style.STROKE
             strokeWidth = 2f
         }
-        canvas.drawRoundRect(cardRect, 28f, 28f, cardBgPaint)
-        canvas.drawRoundRect(cardRect, 28f, 28f, cardBorderPaint)
+        canvas.drawRoundRect(cardRect, 24f, 24f, cardBgPaint)
+        canvas.drawRoundRect(cardRect, 24f, 24f, cardBorderPaint)
 
-        // Blue Gradient Header Banner
-        val headerHeight = 148f
+        // 3. Solid Royal Blue Header Banner (tanpa LinearGradient shader agar aman di semua PDF viewer)
+        val headerHeight = 144f
         val headerRect = RectF(cardLeft, 44f, cardRight, 44f + headerHeight)
         val headerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                cardLeft, 44f, cardRight, 44f + headerHeight,
-                intArrayOf(
-                    Color.parseColor("#60A5FA"),
-                    Color.parseColor("#2563EB"),
-                    Color.parseColor("#1E3A8A")
-                ),
-                null,
-                Shader.TileMode.CLAMP
-            )
+            color = Color.rgb(37, 99, 235) // #2563EB
+            style = Paint.Style.FILL
         }
-        canvas.drawRoundRect(headerRect, 28f, 28f, headerPaint)
-        // Square off bottom corners of header
-        canvas.drawRect(cardLeft, 44f + headerHeight - 28f, cardRight, 44f + headerHeight, headerPaint)
+        canvas.drawRoundRect(headerRect, 24f, 24f, headerPaint)
+        canvas.drawRect(cardLeft, 44f + headerHeight - 24f, cardRight, 44f + headerHeight, headerPaint)
+
+        // Accent strip di bawah header
+        val accentPaint = Paint().apply {
+            color = Color.rgb(30, 58, 138) // #1E3A8A
+            style = Paint.Style.FILL
+        }
+        canvas.drawRect(cardLeft, 44f + headerHeight - 8f, cardRight, 44f + headerHeight, accentPaint)
 
         // Header Text
         val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -140,25 +148,25 @@ object ReceiptPdfHelper {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
         val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#DBEAFE")
+            color = Color.rgb(219, 234, 254) // #DBEAFE
             textSize = 13f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
-        canvas.drawText("SubTrack", cardLeft + 32f, 102f, brandPaint)
-        canvas.drawText("KARTU RINGKASAN & BUKTI TAGIHAN", cardLeft + 32f, 130f, subtitlePaint)
+        canvas.drawText("SubTrack", cardLeft + 32f, 100f, brandPaint)
+        canvas.drawText("KARTU RINGKASAN & BUKTI TAGIHAN", cardLeft + 32f, 128f, subtitlePaint)
 
         val printDate = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID")).format(Date())
         val printPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#DBEAFE")
+            color = Color.rgb(219, 234, 254)
             textSize = 11f
             textAlign = Paint.Align.RIGHT
         }
-        canvas.drawText("Dicetak: $printDate", cardRight - 32f, 102f, printPaint)
+        canvas.drawText("Dicetak: $printDate", cardRight - 32f, 100f, printPaint)
 
-        // Service Name & Cost Section
+        // 4. Service Name & Cost Section
         var y = 44f + headerHeight + 52f
         val servicePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0B132B")
+            color = Color.rgb(11, 19, 43) // #0B132B
             textSize = 26f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -166,7 +174,7 @@ object ReceiptPdfHelper {
 
         y += 42f
         val costPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#2563EB")
+            color = Color.rgb(37, 99, 235) // #2563EB
             textSize = 32f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -174,7 +182,7 @@ object ReceiptPdfHelper {
 
         y += 24f
         val cyclePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#525B76")
+            color = Color.rgb(82, 91, 118) // #525B76
             textSize = 14f
         }
         canvas.drawText("Siklus: Per ${sub.billingCycle}", cardLeft + 32f, y, cyclePaint)
@@ -183,10 +191,11 @@ object ReceiptPdfHelper {
         y += 20f
         val statusText = if (sub.isActive) "STATUS: AKTIF" else "STATUS: NONAKTIF"
         val statusBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor(if (sub.isActive) "#DBEAFE" else "#F1F5F9")
+            color = if (sub.isActive) Color.rgb(219, 234, 254) else Color.rgb(241, 245, 249)
+            style = Paint.Style.FILL
         }
         val statusTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor(if (sub.isActive) "#1D4ED8" else "#525B76")
+            color = if (sub.isActive) Color.rgb(29, 78, 216) else Color.rgb(82, 91, 118)
             textSize = 12f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -198,18 +207,18 @@ object ReceiptPdfHelper {
         // Divider
         y += 56f
         val dividerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E2E8F0")
+            color = Color.rgb(226, 232, 240)
             strokeWidth = 1.5f
         }
         canvas.drawLine(cardLeft + 32f, y, cardRight - 32f, y, dividerPaint)
 
-        // Detail Rows
+        // 5. Detail Rows
         val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#525B76")
+            color = Color.rgb(82, 91, 118)
             textSize = 12f
         }
         val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0B132B")
+            color = Color.rgb(11, 19, 43)
             textSize = 15f
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
@@ -231,9 +240,9 @@ object ReceiptPdfHelper {
             y += 30f
         }
 
-        // Footer Note
+        // 6. Footer Note
         val footerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#525B76")
+            color = Color.rgb(82, 91, 118)
             textSize = 11f
             textAlign = Paint.Align.CENTER
         }
