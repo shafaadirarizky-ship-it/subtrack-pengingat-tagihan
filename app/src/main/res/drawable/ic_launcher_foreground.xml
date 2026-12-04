@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Credit Card Shape inside safe zone (centered at 54, 54) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,40h40c2.2,0 4,1.8 4,4v20c0,2.2 -1.8,4 -4,4H34c-2.2,0 -4,-1.8 -4,-4V44c0,-2.2 1.8,-4 4,-4zm0,6v3h40v-3H34zm0,19h40V54H34v11z" />
+    <!-- Chip Accent -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M38,57h9v5h-9z" />
+</vector>

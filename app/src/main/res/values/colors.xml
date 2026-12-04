@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Playful Flat Mascot Palette (Blue Edition - Light Canvas) -->
+    <color name="md_theme_primary">#0B132B</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#DBEAFE</color>
+    <color name="md_theme_onPrimaryContainer">#0B132B</color>
+
+    <color name="md_theme_secondary">#3B82F6</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#EFF6FF</color>
+    <color name="md_theme_onSecondaryContainer">#0B132B</color>
+
+    <color name="md_theme_background">#FAF7EE</color>
+    <color name="md_theme_onBackground">#0B132B</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_onSurface">#0B132B</color>
+    <color name="md_theme_surfaceVariant">#EFF6FF</color>
+    <color name="md_theme_onSurfaceVariant">#525B76</color>
+
+    <color name="md_theme_error">#DC2626</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+    <color name="md_theme_errorContainer">#FEE2E2</color>
+    <color name="md_theme_onErrorContainer">#991B1B</color>
+
+    <!-- Mascot & Playful Blue Accent Tokens -->
+    <color name="mascot_lime">#3B82F6</color>
+    <color name="mascot_lime_dark">#2563EB</color>
+    <color name="mascot_input_green">#2563EB</color>
+    <color name="mascot_input_hint">#DBEAFE</color>
+    <color name="mascot_olive">#1D4ED8</color>
+    <color name="mascot_navy">#0B132B</color>
+    <color name="mascot_periwinkle">#93C5FD</color>
+    <color name="mascot_cream">#FAF7EE</color>
+
+    <!-- Card & Divider Colors -->
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="card_surface">#FFFFFF</color>
+
+    <!-- Gradient Colors -->
+    <color name="gradient_card_start">#3B82F6</color>
+    <color name="gradient_card_end">#1D4ED8</color>
+
+    <!-- Custom Category Colors -->
+    <color name="category_entertainment">#9333EA</color>
+    <color name="category_entertainment_bg">#F3E8FF</color>
+
+    <color name="category_education">#2563EB</color>
+    <color name="category_education_bg">#DBEAFE</color>
+
+    <color name="category_utility">#D97706</color>
+    <color name="category_utility_bg">#FEF3C7</color>
+
+    <color name="category_software">#0284C7</color>
+    <color name="category_software_bg">#E0F2FE</color>
+
+    <color name="category_other">#525B76</color>
+    <color name="category_other_bg">#F1F5F9</color>
+
+    <!-- Badge Text Colors -->
+    <color name="badge_text_danger">#DC2626</color>
+    <color name="badge_text_warning">#B45309</color>
+    <color name="badge_text_normal">#1D4ED8</color>
+    <color name="badge_text_active">#1D4ED8</color>
+</resources>

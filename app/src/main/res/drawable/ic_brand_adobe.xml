@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Adobe Iconic Red A -->
+    <path
+        android:fillColor="#ED2224"
+        android:pathData="M2,2h20v20H2V2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.7,5.5H5v13h2.3l4.5,-10.8zM15.3,5.5H19v13h-2.3l-4.5,-10.8zM12,13.2l2.6,5.3h-1.8l-1,-2.4h-2.2l1.6,-3.6z" />
+</vector>

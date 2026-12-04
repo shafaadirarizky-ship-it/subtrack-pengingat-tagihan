@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Circle Base -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M32,32m-32,0a32,32 0 1,0 64,0a32,32 0 1,0 -64,0" />
+    <!-- Person Head -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M32,28c4.42,0 8,-3.58 8,-8s-3.58,-8 -8,-8 -8,3.58 -8,8 3.58,8 8,8zm0,4c-6.67,0 -20,3.34 -20,10v4h40v-4c0,-6.66 -13.33,-10 -20,-10z" />
+</vector>

@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Soft Circle Background -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M36,36m-32,0a32,32 0 1,0 64,0a32,32 0 1,0 -64,0" />
+    <!-- Empty Box / Inbox Outline -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M51,43.5V28.5c0,-1.66 -1.34,-3 -3,-3H24c-1.66,0 -3,1.34 -3,3v15c0,1.66 1.34,3 3,3h24c1.66,0 3,-1.34 3,-3zm-27,-15h24v10.5h-6.75c-0.83,0 -1.5,0.67 -1.5,1.5 0,1.24 -1.01,2.25 -2.25,2.25h-3c-1.24,0 -2.25,-1.01 -2.25,-2.25 0,-0.83 -0.67,-1.5 -1.5,-1.5H24V28.5zm0,15v-1.5h4.92c0.75,2.37 2.97,4.08 5.58,4.08h3c2.61,0 4.83,-1.71 5.58,-4.08H48v1.5H24z" />
+</vector>

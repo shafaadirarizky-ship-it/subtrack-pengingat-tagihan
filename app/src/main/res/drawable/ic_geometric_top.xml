@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="130dp"
+    android:viewportWidth="400"
+    android:viewportHeight="130">
+
+    <!-- Top-left Vibrant Blue Half-Circle -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M48,10 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <!-- Top-center-right Deep Navy Circle -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M254,56 m-33,0 a33,33 0 1,0 66,0 a33,33 0 1,0 -66,0" />
+
+    <!-- Top-right Soft Sky Blue Half-Circle -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M388,74 m-56,0 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0" />
+
+</vector>

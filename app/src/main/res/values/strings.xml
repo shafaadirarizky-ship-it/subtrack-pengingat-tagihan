@@ -1,0 +1,145 @@
+<resources>
+    <string name="app_name">SubTrack</string>
+    <string name="app_tagline">Kelola Langganan Digital &amp; Pengingat Tagihan</string>
+
+    <!-- Auth Strings -->
+    <string name="title_login">Masuk ke SubTrack</string>
+    <string name="subtitle_login">Lacak &amp; kelola seluruh tagihan langganan kamu agar tidak terkejut</string>
+    <string name="title_register">Buat Akun Baru</string>
+    <string name="subtitle_register">Bergabunglah dengan SubTrack untuk mengontrol pengeluaran bulananmu</string>
+
+    <string name="label_full_name">Nama Lengkap</string>
+    <string name="hint_full_name">John Doe</string>
+    <string name="label_email">Email</string>
+    <string name="hint_email">nama@domain.com</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Minimal 6 karakter</string>
+    <string name="label_confirm_password">Konfirmasi Password</string>
+    <string name="hint_confirm_password">Ulangi password kamu</string>
+
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar Akun</string>
+    <string name="btn_logout">Keluar Akun</string>
+    <string name="prompt_no_account">Belum punya akun?</string>
+    <string name="action_register_now">Daftar Sekarang</string>
+    <string name="prompt_have_account">Sudah punya akun?</string>
+    <string name="action_login_now">Masuk Di Sini</string>
+
+    <!-- Validation Errors -->
+    <string name="error_empty_name">Nama lengkap wajib diisi</string>
+    <string name="error_empty_email">Email wajib diisi</string>
+    <string name="error_invalid_email">Format email tidak valid</string>
+    <string name="error_empty_password">Password wajib diisi</string>
+    <string name="error_short_password">Password minimal harus 6 karakter</string>
+    <string name="error_password_mismatch">Konfirmasi password tidak cocok</string>
+
+    <!-- Firebase Translated Error Messages -->
+    <string name="error_auth_email_already_in_use">Email ini sudah terdaftar. Silakan gunakan email lain atau masuk.</string>
+    <string name="error_auth_invalid_credentials">Email atau password yang Anda masukkan salah.</string>
+    <string name="error_auth_user_not_found">Akun dengan email ini tidak ditemukan.</string>
+    <string name="error_auth_wrong_password">Password yang Anda masukkan salah.</string>
+    <string name="error_auth_network_failed">Tidak ada koneksi internet. Periksa jaringan Anda.</string>
+    <string name="error_auth_generic">Terjadi kesalahan pada layanan autentikasi. Silakan coba lagi nanti.</string>
+
+    <!-- Profile & Feature Strings -->
+    <string name="title_profile_screen">Profil &amp; Pengaturan</string>
+    <string name="default_dash">-</string>
+    <string name="badge_account_active">Akun Terverifikasi</string>
+    <string name="title_notif_restricted">⚠️ Izin Notifikasi Dibatasi</string>
+    <string name="desc_notif_restricted">Pengingat tagihan tidak dapat dikirim karena izin notifikasi belum diberikan.</string>
+    <string name="btn_open_permission_settings">Buka Pengaturan Notifikasi</string>
+    <string name="section_features_and_test">Pengujian &amp; Layanan Pengingat</string>
+    <string name="title_audio_feature">Pengingat Notifikasi Berbintang</string>
+    <string name="desc_audio_feature">Layanan notifikasi WorkManager aktif di latar belakang.</string>
+    <string name="btn_test_notification_sound">🔔 Tes Notifikasi Sekarang (Demo UAS)</string>
+    <string name="section_bonus_features">Pengaturan Tambahan</string>
+    <string name="title_dark_mode">Mode Gelap (Dark Mode)</string>
+    <string name="desc_dark_mode">Ubah tema tampilan menjadi mode gelap.</string>
+    <string name="btn_share_summary">Bagikan Ringkasan Tagihan</string>
+    <string name="app_version_footer">SubTrack v1.0.0 • Mobile Programming UAS</string>
+
+    <!-- Categories -->
+    <string name="cat_all">Semua</string>
+    <string name="cat_entertainment">Hiburan</string>
+    <string name="cat_education">Edukasi</string>
+    <string name="cat_utility">Utilitas</string>
+    <string name="cat_software">Software</string>
+    <string name="cat_other">Lainnya</string>
+
+    <!-- Share & Test Notification Strings -->
+    <string name="toast_permission_granted">Izin notifikasi telah diberikan!</string>
+    <string name="toast_test_notification_sent">Notifikasi tes berhasil dikirim! Periksa bilah notifikasi HP.</string>
+    <string name="share_summary_empty">Tidak ada langganan aktif untuk dibagikan.</string>
+    <string name="share_chooser_title">Bagikan Ringkasan Tagihan</string>
+    <string name="dialog_logout_title">Keluar Akun?</string>
+    <string name="dialog_logout_message">Anda harus melakukan login kembali untuk mengakses data langganan Anda.</string>
+    <string name="btn_confirm_logout">Keluar</string>
+
+    <!-- Form & Detail Extra String Resources -->
+    <string name="action_back">Kembali</string>
+    <string name="title_subscription_detail">Detail Langganan</string>
+    <string name="default_cost_zero">Rp 0</string>
+    <string name="status_active_prefix">STATUS: AKTIF</string>
+    <string name="label_subscription_info">Informasi Langganan</string>
+    <string name="label_due_date">Tanggal Tagihan</string>
+    <string name="label_category">Kategori</string>
+    <string name="label_payment_method">Metode Pembayaran</string>
+    <string name="label_additional_notes">Catatan</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="title_form_add">Tambah Langganan</string>
+    <string name="hint_service_name">Nama Layanan (wajib)</string>
+    <string name="hint_cost">Biaya Langganan</string>
+    <string name="prefix_currency">Rp </string>
+
+    <string name="hint_billing_cycle">Siklus Tagihan</string>
+    <string name="btn_select_date">Pilih Tanggal Tagihan Berikutnya</string>
+    <string name="hint_category">Kategori</string>
+    <string name="hint_payment_method">Metode Pembayaran</string>
+    <string name="hint_notes">Catatan (Opsional)</string>
+    <string name="label_status_active">Status Langganan Aktif</string>
+    <string name="desc_status_active">Notifikasi pengingat hanya dikirim jika aktif.</string>
+    <string name="btn_save_subscription">Simpan Langganan</string>
+    <string name="btn_add_subscription">Tambah Langganan</string>
+
+    <!-- Empty State Strings -->
+    <string name="empty_subscriptions_title">Data langganan tidak ditemukan</string>
+    <string name="empty_subscriptions_desc">Coba ubah kata kunci pencarian atau filter kategori.</string>
+    <string name="btn_add_first_subscription">Tambah Langganan Pertama</string>
+    <string name="btn_reset_filter">Reset Filter &amp; Pencarian</string>
+
+    <!-- Home & List Dashboard Extra Strings -->
+    <string name="greeting_welcome">Selamat Datang,</string>
+    <string name="greeting_title">Ringkasan Finansial</string>
+    <string name="label_total_monthly_expense_caps">TOTAL PENGELUARAN BULANAN</string>
+    <string name="monthly_projection_note">*Konversi mingguan &amp; tahunan ke setara bulanan</string>
+    <string name="section_upcoming_bills">Tagihan Mendatang</string>
+    <string name="section_upcoming_sub">3 Tagihan Terdekat</string>
+    <string name="section_category_breakdown">Pengeluaran per Kategori</string>
+
+    <string name="title_subscription_list">Daftar Langganan</string>
+    <string name="subtitle_subscription_list">Kelola &amp; pantau seluruh tagihan rutin kamu</string>
+    <string name="hint_search_subscription">Cari nama langganan...</string>
+    <string name="action_sort">Urutkan</string>
+
+    <!-- Navigation & Common -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_subscriptions">Langganan</string>
+    <string name="nav_profile">Profil</string>
+    <string name="loading">Memuat...</string>
+    <string name="btn_retry">Coba Lagi</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_save">Simpan</string>
+
+    <!-- UI Polish Extra Strings -->
+    <string name="empty_upcoming_bills">Belum ada tagihan aktif terdekat</string>
+    <string name="empty_category_breakdown">Tambahkan langganan aktif untuk melihat rincian kategori</string>
+    <string name="section_form_main">Informasi Utama</string>
+    <string name="section_form_details">Detail &amp; Pengingat</string>
+    <string name="action_detail">Detail</string>
+    <string name="btn_mark_as_paid">Tandai Sudah Dibayar</string>
+    <string name="stat_next_bill">Tagihan Terdekat</string>
+    <string name="stat_active_subs">Langganan Aktif</string>
+    <string name="stat_no_due">-</string>
+    <string name="btn_download_receipt">Unduh Kartu Ringkasan (PDF)</string>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="156dp"
+    android:viewportWidth="240"
+    android:viewportHeight="156">
+
+    <!-- Cute 2-leaf sprout (Cream / Off-white) -->
+    <path
+        android:fillColor="#FAF7EE"
+        android:pathData="M116,28 C108,12 96,10 96,19 C96,26 106,30 116,30 Z" />
+    <path
+        android:fillColor="#FAF7EE"
+        android:pathData="M116,28 C116,6 134,0 138,11 C142,21 127,30 116,30 Z" />
+
+    <!-- Curved Eyebrows (Deep Navy) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,48 Q64,32 86,42"
+        android:strokeColor="#0B132B"
+        android:strokeLineCap="round"
+        android:strokeWidth="6.5" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M154,42 Q176,32 198,48"
+        android:strokeColor="#0B132B"
+        android:strokeLineCap="round"
+        android:strokeWidth="6.5" />
+
+    <!-- Left Eye (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,96 m-38,0 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0" />
+    <!-- Right Eye (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M168,96 m-38,0 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0" />
+
+    <!-- Left Pupil (Deep Navy) -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M80,98 m-21,0 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0" />
+    <!-- Right Pupil (Deep Navy) -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M160,98 m-21,0 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0" />
+
+    <!-- Eye Catchlights (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,90 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M152,90 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0" />
+
+    <!-- Two Tiny Nose Dots (Deep Navy) -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M113,136 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M127,136 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+
+</vector>

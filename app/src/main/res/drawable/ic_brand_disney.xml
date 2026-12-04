@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Disney+ Deep Blue with Iconic Arch & Plus -->
+    <path
+        android:fillColor="#040C52"
+        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z" />
+    <!-- Disney Arch / Star Trail -->
+    <path
+        android:fillColor="#3CD6FF"
+        android:pathData="M4.5,14.5c2,-5 7,-8.5 13,-8.5 1.5,0 3,0.2 4,0.6 -0.8,0.8 -2.5,1.4 -4,1.4 -4.5,0 -8.5,2.5 -10.5,6.5 -0.8,0 -1.7,0 -2.5,0z" />
+    <!-- Plus Sign -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14.5,9.5h2v3H19.5v2H16.5v3h-2v-3H11.5v-2h3v-3z" />
+</vector>

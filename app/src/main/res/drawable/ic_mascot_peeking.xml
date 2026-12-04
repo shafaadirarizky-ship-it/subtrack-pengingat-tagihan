@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="400dp"
+    android:height="180dp"
+    android:viewportWidth="400"
+    android:viewportHeight="180">
+
+    <!-- Cute 2-leaf sprout on top of mascot head -->
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M196,52 C188,36 176,34 176,43 C176,50 186,54 196,54 Z" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M196,52 C196,30 214,24 218,35 C222,45 207,54 196,54 Z" />
+
+    <!-- Vibrant Blue Gradient Dome Body Peeking from Bottom -->
+    <path
+        android:pathData="M0,180 L0,118 Q200,18 400,118 L400,180 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="40"
+                android:endX="400"
+                android:endY="180"
+                android:type="linear">
+                <item android:offset="0" android:color="#60A5FA" />
+                <item android:offset="0.5" android:color="#2563EB" />
+                <item android:offset="1" android:color="#1E3A8A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Curved Eyebrows (Deep Navy) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M118,84 Q142,66 166,76"
+        android:strokeColor="#0B132B"
+        android:strokeLineCap="round"
+        android:strokeWidth="7" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M234,76 Q258,66 282,84"
+        android:strokeColor="#0B132B"
+        android:strokeLineCap="round"
+        android:strokeWidth="7" />
+
+    <!-- Left Eye (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M148,128 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" />
+    <!-- Right Eye (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M252,128 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" />
+
+    <!-- Left Pupil (Deep Navy) -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M156,130 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0" />
+    <!-- Right Pupil (Deep Navy) -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M244,130 m-22,0 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0" />
+
+    <!-- Eye Catchlights (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M148,121 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M236,121 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+
+    <!-- Two Tiny Nose Dots (Deep Navy) -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M193,164 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M207,164 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+
+</vector>
