@@ -1,10 +1,13 @@
 package com.example.langganandigitaldanpengingattagihan.ui.subscription
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.appcompat.widget.SearchView
@@ -26,6 +29,7 @@ class SubscriptionListFragment : Fragment() {
     private val authViewModel: AuthViewModel by activityViewModels()
 
     private lateinit var adapter: SubscriptionAdapter
+    private var mascotAnimator: ObjectAnimator? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -45,6 +49,7 @@ class SubscriptionListFragment : Fragment() {
         setupResetButton()
         setupAddButtons()
         observeViewModel()
+        startMascotAnimation()
 
         authViewModel.getCurrentUserId()?.let { userId ->
             viewModel.loadSubscriptions(userId)
@@ -171,7 +176,19 @@ class SubscriptionListFragment : Fragment() {
         startActivity(intent)
     }
 
+    private fun startMascotAnimation() {
+        mascotAnimator = ObjectAnimator.ofFloat(binding.ivListMascot, "translationY", 0f, -8f).apply {
+            duration = 1400L
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = AccelerateDecelerateInterpolator()
+            start()
+        }
+    }
+
     override fun onDestroyView() {
+        mascotAnimator?.cancel()
+        mascotAnimator = null
         super.onDestroyView()
         _binding = null
     }

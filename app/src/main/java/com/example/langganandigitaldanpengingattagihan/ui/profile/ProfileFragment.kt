@@ -12,6 +12,9 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -25,9 +28,11 @@ import com.example.langganandigitaldanpengingattagihan.notification.Notification
 import com.example.langganandigitaldanpengingattagihan.ui.auth.AuthViewModel
 import com.example.langganandigitaldanpengingattagihan.ui.auth.LoginActivity
 import com.example.langganandigitaldanpengingattagihan.ui.subscription.SubscriptionViewModel
+import com.example.langganandigitaldanpengingattagihan.util.AvatarHelper
 import com.example.langganandigitaldanpengingattagihan.util.CurrencyUtil
 import com.example.langganandigitaldanpengingattagihan.util.DateUtil
 import com.example.langganandigitaldanpengingattagihan.util.Resource
+import com.google.android.material.card.MaterialCardView
 
 class ProfileFragment : Fragment() {
 
@@ -57,6 +62,7 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         checkNotificationPermission()
+        loadSelectedAvatar()
         setupListeners()
         setupDarkModeToggle()
         observeViewModel()
@@ -103,7 +109,95 @@ class ProfileFragment : Fragment() {
         binding.cardNotificationPermissionBanner.visibility = if (showBanner) View.VISIBLE else View.GONE
     }
 
+    private fun loadSelectedAvatar() {
+        binding.ivAvatar.setImageResource(AvatarHelper.getAvatarDrawableRes(requireContext()))
+    }
+
+    private fun showAvatarPickerDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_avatar_picker, null)
+        val container = dialogView.findViewById<LinearLayout>(R.id.layoutAvatarOptions)
+        val currentKey = AvatarHelper.getSavedAvatarKey(requireContext())
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setView(dialogView)
+            .setNegativeButton(getString(R.string.btn_cancel), null)
+            .create()
+
+        val density = resources.displayMetrics.density
+        val cardSize = (84 * density).toInt()
+        val imgSize = (54 * density).toInt()
+        val marginEnd = (10 * density).toInt()
+
+        for (option in AvatarHelper.avatarOptions) {
+            val itemWrapper = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = android.view.Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(0, 0, marginEnd, 0) }
+            }
+
+            val isSelected = option.key == currentKey
+            val card = MaterialCardView(requireContext()).apply {
+                layoutParams = LinearLayout.LayoutParams(cardSize, cardSize)
+                radius = 22 * density
+                cardElevation = 0f
+                strokeWidth = if (isSelected) (3 * density).toInt() else (1 * density).toInt()
+                strokeColor = ContextCompat.getColor(
+                    requireContext(),
+                    if (isSelected) R.color.mascot_lime_dark else R.color.card_stroke
+                )
+                setCardBackgroundColor(
+                    ContextCompat.getColor(
+                        requireContext(),
+                        if (isSelected) R.color.md_theme_primaryContainer else R.color.card_surface
+                    )
+                )
+            }
+
+            val iv = ImageView(requireContext()).apply {
+                layoutParams = android.widget.FrameLayout.LayoutParams(
+                    imgSize,
+                    imgSize,
+                    android.view.Gravity.CENTER
+                )
+                setImageResource(option.drawableRes)
+            }
+            card.addView(iv)
+
+            val tvColor = android.util.TypedValue().let { tv ->
+                requireContext().theme.resolveAttribute(com.google.android.material.R.attr.colorOnSurface, tv, true)
+                tv.data
+            }
+            val tvLabel = TextView(requireContext()).apply {
+                text = option.label
+                textSize = 11f
+                setTextColor(tvColor)
+                setPadding(0, (6 * density).toInt(), 0, 0)
+            }
+
+            itemWrapper.addView(card)
+            itemWrapper.addView(tvLabel)
+
+            itemWrapper.setOnClickListener {
+                AvatarHelper.saveAvatarKey(requireContext(), option.key)
+                loadSelectedAvatar()
+                Toast.makeText(requireContext(), "Avatar profil diperbarui!", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
+
+            container.addView(itemWrapper)
+        }
+
+        dialog.show()
+    }
+
     private fun setupListeners() {
+        binding.layoutAvatarContainer.setOnClickListener {
+            showAvatarPickerDialog()
+        }
+
         binding.btnOpenNotificationSettings.setOnClickListener {
             val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
@@ -168,15 +262,53 @@ class ProfileFragment : Fragment() {
 
     private fun observeViewModel() {
         authViewModel.userProfileResult.observe(viewLifecycleOwner) { resource ->
+            val firebaseUser = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+            val fbDisplayName = firebaseUser?.displayName?.trim().orEmpty()
+            val fbEmail = firebaseUser?.email?.trim().orEmpty()
+            val fbUid = firebaseUser?.uid.orEmpty()
+
             when (resource) {
                 is Resource.Success -> {
                     val user = resource.data
-                    binding.tvUserName.text = user.name.ifEmpty { "Pengguna SubTrack" }
-                    binding.tvUserEmail.text = user.email
+                    val userName = user.name.trim()
+                    val userEmail = user.email.trim()
+
+                    val resolvedEmail = when {
+                        userEmail.isNotEmpty() -> userEmail
+                        fbEmail.isNotEmpty() -> fbEmail
+                        else -> fbUid.ifEmpty { "-" }
+                    }
+
+                    val emailForPrefix = if (resolvedEmail.contains("@")) resolvedEmail else fbEmail
+                    val emailPrefix = if (emailForPrefix.contains("@")) emailForPrefix.substringBefore("@") else ""
+
+                    val resolvedName = when {
+                        userName.isNotEmpty() -> userName
+                        fbDisplayName.isNotEmpty() -> fbDisplayName
+                        emailPrefix.isNotEmpty() -> emailPrefix
+                        else -> "Pengguna SubTrack"
+                    }
+
+                    binding.tvUserName.text = resolvedName
+                    binding.tvUserEmail.text = resolvedEmail
                 }
                 is Resource.Error -> {
-                    val currentUser = authViewModel.getCurrentUserId()
-                    binding.tvUserEmail.text = currentUser ?: "-"
+                    val resolvedEmail = when {
+                        fbEmail.isNotEmpty() -> fbEmail
+                        fbUid.isNotEmpty() -> fbUid
+                        else -> "-"
+                    }
+
+                    val emailPrefix = if (fbEmail.contains("@")) fbEmail.substringBefore("@") else ""
+
+                    val resolvedName = when {
+                        fbDisplayName.isNotEmpty() -> fbDisplayName
+                        emailPrefix.isNotEmpty() -> emailPrefix
+                        else -> "Pengguna SubTrack"
+                    }
+
+                    binding.tvUserName.text = resolvedName
+                    binding.tvUserEmail.text = resolvedEmail
                 }
                 is Resource.Loading -> {}
             }

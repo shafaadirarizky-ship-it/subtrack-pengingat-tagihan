@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="?android:attr/colorBackground">
+    android:background="@drawable/bg_screen_canvas">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -85,14 +85,12 @@
                         app:tint="@color/mascot_periwinkle" />
 
                     <ImageView
-                        android:layout_width="82dp"
-                        android:layout_height="54dp"
+                        android:layout_width="110dp"
+                        android:layout_height="50dp"
                         android:layout_gravity="bottom|end"
-                        android:layout_marginEnd="14dp"
-                        android:layout_marginBottom="-8dp"
-                        android:alpha="0.9"
+                        android:layout_marginEnd="8dp"
                         android:contentDescription="@string/app_name"
-                        android:src="@drawable/ic_mascot_face" />
+                        android:src="@drawable/ic_mascot_cute_peek" />
                 </FrameLayout>
 
                 <!-- Overlapping Brand Icon Container -->

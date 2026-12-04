@@ -51,7 +51,7 @@
     <string name="section_features_and_test">Pengujian &amp; Layanan Pengingat</string>
     <string name="title_audio_feature">Pengingat Notifikasi Berbintang</string>
     <string name="desc_audio_feature">Layanan notifikasi WorkManager aktif di latar belakang.</string>
-    <string name="btn_test_notification_sound">🔔 Tes Notifikasi Sekarang (Demo UAS)</string>
+    <string name="btn_test_notification_sound">Tes Notifikasi (Demo UAS)</string>
     <string name="section_bonus_features">Pengaturan Tambahan</string>
     <string name="title_dark_mode">Mode Gelap (Dark Mode)</string>
     <string name="desc_dark_mode">Ubah tema tampilan menjadi mode gelap.</string>
@@ -142,4 +142,6 @@
     <string name="stat_active_subs">Langganan Aktif</string>
     <string name="stat_no_due">-</string>
     <string name="btn_download_receipt">Unduh Kartu Ringkasan (PDF)</string>
+    <string name="title_choose_avatar">Pilih Avatar Profil</string>
+    <string name="desc_edit_avatar">Ketuk salah satu karakter favoritmu di bawah ini</string>
 </resources>

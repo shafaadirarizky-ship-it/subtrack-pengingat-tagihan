@@ -1,5 +1,6 @@
 package com.example.langganandigitaldanpengingattagihan.ui.home
 
+import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -7,6 +8,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -19,6 +21,7 @@ import com.example.langganandigitaldanpengingattagihan.databinding.ItemCategoryB
 import com.example.langganandigitaldanpengingattagihan.ui.auth.AuthViewModel
 import com.example.langganandigitaldanpengingattagihan.ui.subscription.SubscriptionDetailActivity
 import com.example.langganandigitaldanpengingattagihan.ui.subscription.SubscriptionViewModel
+import com.example.langganandigitaldanpengingattagihan.util.AvatarHelper
 import com.example.langganandigitaldanpengingattagihan.util.CurrencyUtil
 import com.example.langganandigitaldanpengingattagihan.util.DateUtil
 import com.example.langganandigitaldanpengingattagihan.util.Resource
@@ -32,6 +35,7 @@ class HomeFragment : Fragment() {
     private val authViewModel: AuthViewModel by activityViewModels()
 
     private lateinit var upcomingAdapter: UpcomingBillsAdapter
+    private val mascotAnimators = mutableListOf<ObjectAnimator>()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -46,11 +50,17 @@ class HomeFragment : Fragment() {
 
         setupUpcomingRecyclerView()
         observeViewModel()
+        startMascotAnimations()
 
         authViewModel.getCurrentUserId()?.let { userId ->
             viewModel.loadSubscriptions(userId)
             authViewModel.loadUserProfile()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.ivHomeAvatar.setImageResource(AvatarHelper.getAvatarDrawableRes(requireContext()))
     }
 
     private fun setupUpcomingRecyclerView() {
@@ -208,7 +218,28 @@ class HomeFragment : Fragment() {
         startActivity(intent)
     }
 
+    private fun startMascotAnimations() {
+        val targets = listOf(
+            binding.ivHomeMascotPeek to 0L,
+            binding.ivUpcomingMascot to 200L,
+            binding.ivCategoryMascot to 400L
+        )
+        targets.forEach { (view, delay) ->
+            val anim = ObjectAnimator.ofFloat(view, "translationY", 0f, -8f).apply {
+                duration = 1400L
+                startDelay = delay
+                repeatCount = ValueAnimator.INFINITE
+                repeatMode = ValueAnimator.REVERSE
+                interpolator = AccelerateDecelerateInterpolator()
+                start()
+            }
+            mascotAnimators.add(anim)
+        }
+    }
+
     override fun onDestroyView() {
+        mascotAnimators.forEach { it.cancel() }
+        mascotAnimators.clear()
         super.onDestroyView()
         _binding = null
     }

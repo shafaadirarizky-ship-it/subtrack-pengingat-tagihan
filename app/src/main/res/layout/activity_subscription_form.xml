@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="?android:attr/colorBackground">
+    android:background="@drawable/bg_screen_canvas">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -61,11 +61,11 @@
             app:layout_constraintTop_toTopOf="@+id/btnBack">
 
             <ImageView
-                android:layout_width="38dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
+                android:layout_width="46dp"
+                android:layout_height="36dp"
+                android:layout_gravity="bottom|center_horizontal"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_mascot_face" />
+                android:src="@drawable/ic_mascot_cute_peek" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Section 1: Informasi Utama -->

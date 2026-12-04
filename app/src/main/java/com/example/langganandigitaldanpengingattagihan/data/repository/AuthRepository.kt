@@ -8,6 +8,7 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
@@ -29,10 +30,24 @@ class AuthRepository(
             val firebaseUser = authResult.user
                 ?: return Resource.Error("Registrasi gagal. Pengguna tidak ditemukan.")
 
+            val trimmedName = name.trim()
+            val trimmedEmail = email.trim().lowercase()
+
+            if (trimmedName.isNotEmpty()) {
+                try {
+                    val profileUpdates = UserProfileChangeRequest.Builder()
+                        .setDisplayName(trimmedName)
+                        .build()
+                    firebaseUser.updateProfile(profileUpdates).await()
+                } catch (_: Exception) {
+                    // Non-blocking profile update
+                }
+            }
+
             val newUser = User(
                 uid = firebaseUser.uid,
-                name = name.trim(),
-                email = email.trim().lowercase(),
+                name = trimmedName,
+                email = trimmedEmail,
                 createdAt = System.currentTimeMillis()
             )
 
@@ -58,26 +73,121 @@ class AuthRepository(
                 .get()
                 .await()
 
-            val user = userDoc.toObject(User::class.java)
-                ?: User(uid = firebaseUser.uid, email = firebaseUser.email ?: email)
+            val existingUser = userDoc.toObject(User::class.java)
 
-            Resource.Success(user)
+            val fbDisplayName = firebaseUser.displayName?.trim().orEmpty()
+            val fbEmail = firebaseUser.email?.trim().orEmpty().ifEmpty { email.trim().lowercase() }
+            val emailPrefix = fbEmail.substringBefore("@")
+
+            val resolvedName = existingUser?.name?.trim().takeIf { !it.isNullOrBlank() }
+                ?: fbDisplayName.ifEmpty {
+                    emailPrefix.ifEmpty { "Pengguna SubTrack" }
+                }
+
+            val resolvedEmail = existingUser?.email?.trim().takeIf { !it.isNullOrBlank() }
+                ?: fbEmail.ifEmpty { email.trim().lowercase() }
+
+            val userToReturn = existingUser?.copy(name = resolvedName, email = resolvedEmail)
+                ?: User(
+                    uid = firebaseUser.uid,
+                    name = resolvedName,
+                    email = resolvedEmail,
+                    createdAt = System.currentTimeMillis()
+                )
+
+            if (!userDoc.exists() || existingUser?.name.isNullOrBlank()) {
+                try {
+                    firestore.collection("users")
+                        .document(firebaseUser.uid)
+                        .set(userToReturn)
+                        .await()
+                } catch (_: Exception) {
+                    // Non-blocking save
+                }
+            }
+
+            if (firebaseUser.displayName.isNullOrBlank() && resolvedName.isNotEmpty()) {
+                try {
+                    val profileUpdates = UserProfileChangeRequest.Builder()
+                        .setDisplayName(resolvedName)
+                        .build()
+                    firebaseUser.updateProfile(profileUpdates).await()
+                } catch (_: Exception) {
+                    // Non-blocking update
+                }
+            }
+
+            Resource.Success(userToReturn)
         } catch (e: Exception) {
             Resource.Error(translateAuthError(e), e)
         }
     }
 
     suspend fun getUserProfile(uid: String): Resource<User> {
+        val firebaseUser = auth.currentUser
         return try {
             val snapshot = firestore.collection("users").document(uid).get().await()
-            val user = snapshot.toObject(User::class.java)
-            if (user != null) {
-                Resource.Success(user)
-            } else {
-                Resource.Error("Data profil tidak ditemukan.")
+            val existingUser = snapshot.toObject(User::class.java)
+
+            val fbDisplayName = firebaseUser?.displayName?.trim().orEmpty()
+            val fbEmail = firebaseUser?.email?.trim().orEmpty()
+            val emailPrefix = fbEmail.substringBefore("@")
+
+            val resolvedName = existingUser?.name?.trim().takeIf { !it.isNullOrBlank() }
+                ?: fbDisplayName.ifEmpty {
+                    emailPrefix.ifEmpty { "Pengguna SubTrack" }
+                }
+
+            val resolvedEmail = existingUser?.email?.trim().takeIf { !it.isNullOrBlank() }
+                ?: fbEmail
+
+            val updatedUser = existingUser?.copy(name = resolvedName, email = resolvedEmail)
+                ?: User(
+                    uid = uid,
+                    name = resolvedName,
+                    email = resolvedEmail,
+                    createdAt = System.currentTimeMillis()
+                )
+
+            if (!snapshot.exists() || existingUser?.name.isNullOrBlank()) {
+                try {
+                    firestore.collection("users").document(uid).set(updatedUser).await()
+                } catch (_: Exception) {
+                    // Non-blocking save
+                }
             }
+
+            if (firebaseUser != null && firebaseUser.displayName.isNullOrBlank() && resolvedName.isNotEmpty()) {
+                try {
+                    val profileUpdates = UserProfileChangeRequest.Builder()
+                        .setDisplayName(resolvedName)
+                        .build()
+                    firebaseUser.updateProfile(profileUpdates).await()
+                } catch (_: Exception) {
+                    // Non-blocking update
+                }
+            }
+
+            Resource.Success(updatedUser)
         } catch (e: Exception) {
-            Resource.Error(translateAuthError(e), e)
+            if (firebaseUser != null) {
+                val fbDisplayName = firebaseUser.displayName?.trim().orEmpty()
+                val fbEmail = firebaseUser.email?.trim().orEmpty()
+                val emailPrefix = fbEmail.substringBefore("@")
+                val resolvedName = when {
+                    fbDisplayName.isNotEmpty() -> fbDisplayName
+                    emailPrefix.isNotEmpty() -> emailPrefix
+                    else -> "Pengguna SubTrack"
+                }
+                val fallbackUser = User(
+                    uid = firebaseUser.uid,
+                    name = resolvedName,
+                    email = fbEmail
+                )
+                Resource.Success(fallbackUser)
+            } else {
+                Resource.Error(translateAuthError(e), e)
+            }
         }
     }
 
